@@ -140,35 +140,35 @@ export default function ChatPanel({ isOpen, onClose, onTaskMutation }: ChatPanel
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
             transition={{ type: 'spring', damping: 25, stiffness: 200 }}
-            className="fixed inset-y-0 right-0 w-full md:w-[450px] bg-slate-950/80 backdrop-blur-3xl border-l border-white/10 z-[100] flex flex-col shadow-2xl"
+            className="fixed inset-y-0 right-0 w-full md:w-[450px] bg-white/95 backdrop-blur-3xl border-l border-slate-200 z-[100] flex flex-col shadow-2xl"
         >
             {/* Header */}
-            <div className="p-6 border-b border-white/5 flex items-center justify-between bg-white/[0.02]">
+            <div className="p-6 border-b border-slate-100 flex items-center justify-between bg-slate-50/50">
                 <div className="flex items-center gap-4">
                     <div className="relative">
-                        <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center shadow-lg shadow-blue-500/20">
+                        <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-orange-600 to-orange-400 flex items-center justify-center shadow-lg shadow-orange-600/20">
                             <Bot className="text-white w-7 h-7" />
                         </div>
-                        <div className="absolute -bottom-1 -right-1 w-4 h-4 bg-emerald-500 border-4 border-slate-950 rounded-full" />
+                        <div className="absolute -bottom-1 -right-1 w-4 h-4 bg-emerald-500 border-4 border-white rounded-full" />
                     </div>
                     <div>
-                        <h3 className="text-base font-bold text-white tracking-tight flex items-center gap-2">
+                        <h3 className="text-base font-bold text-slate-900 tracking-tight flex items-center gap-2">
                             TodoFlow AI
-                            <Sparkles className="w-4 h-4 text-blue-400" />
+                            <Sparkles className="w-4 h-4 text-orange-600" />
                         </h3>
-                        <p className="text-xs text-slate-400 font-medium tracking-wide">AI Productivity Partner</p>
+                        <p className="text-xs text-slate-500 font-medium tracking-wide">AI Productivity Partner</p>
                     </div>
                 </div>
                 <button
                     onClick={onClose}
-                    className="p-2.5 rounded-xl text-slate-400 hover:text-white hover:bg-white/5 transition-all duration-200 active:scale-95"
+                    className="p-2.5 rounded-xl text-slate-400 hover:text-slate-900 hover:bg-slate-100 transition-all duration-200 active:scale-95"
                 >
                     <X size={20} />
                 </button>
             </div>
 
             {/* Message List */}
-            <div className="flex-1 overflow-y-auto p-6 space-y-6 custom-scrollbar text-white">
+            <div className="flex-1 overflow-y-auto p-6 space-y-6 custom-scrollbar text-slate-900">
                 <AnimatePresence initial={false}>
                     {messages.map((msg) => (
                         <motion.div
@@ -178,20 +178,20 @@ export default function ChatPanel({ isOpen, onClose, onTaskMutation }: ChatPanel
                             className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'} items-end gap-3`}
                         >
                             {msg.role !== 'user' && (
-                                <div className="w-8 h-8 rounded-lg bg-blue-500/10 border border-blue-500/20 flex items-center justify-center flex-shrink-0 mb-1">
-                                    <Bot className="w-4 h-4 text-blue-400" />
+                                <div className="w-8 h-8 rounded-lg bg-orange-50 border border-orange-100 flex items-center justify-center flex-shrink-0 mb-1">
+                                    <Bot className="w-4 h-4 text-orange-600" />
                                 </div>
                             )}
                             <div className={`max-w-[85%] group relative`}>
                                 <div className={`
                                     px-4 py-3 rounded-2xl text-sm leading-relaxed
                                     ${msg.role === 'user'
-                                        ? 'bg-blue-600 text-white rounded-br-none shadow-lg shadow-blue-600/10'
-                                        : 'bg-white/5 text-slate-200 border border-white/10 rounded-bl-none'}
+                                        ? 'bg-orange-600 text-white rounded-br-none shadow-lg shadow-orange-600/10'
+                                        : 'bg-slate-100 text-slate-800 border border-slate-200 rounded-bl-none'}
                                 `}>
                                     {msg.content}
                                 </div>
-                                <span className="text-[10px] text-slate-500 mt-1 block px-1">
+                                <span className="text-[10px] text-slate-400 mt-1 block px-1">
                                     {new Date(msg.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                                 </span>
                             </div>
@@ -204,13 +204,13 @@ export default function ChatPanel({ isOpen, onClose, onTaskMutation }: ChatPanel
                             animate={{ opacity: 1, y: 0 }}
                             className="flex justify-start items-end gap-3"
                         >
-                            <div className="w-8 h-8 rounded-lg bg-blue-500/10 border border-blue-500/20 flex items-center justify-center flex-shrink-0 mb-1">
-                                <Bot className="w-4 h-4 text-blue-400" />
+                            <div className="w-8 h-8 rounded-lg bg-orange-50 border border-orange-100 flex items-center justify-center flex-shrink-0 mb-1">
+                                <Bot className="w-4 h-4 text-orange-600" />
                             </div>
                             <div className="max-w-[85%]">
-                                <div className="px-4 py-3 rounded-2xl text-sm leading-relaxed bg-white/5 text-slate-200 border border-white/10 rounded-bl-none">
+                                <div className="px-4 py-3 rounded-2xl text-sm leading-relaxed bg-slate-100 text-slate-800 border border-slate-200 rounded-bl-none">
                                     {currentResponse}
-                                    <span className="inline-block w-1.5 h-4 ml-1 bg-blue-400 animate-pulse align-middle" />
+                                    <span className="inline-block w-1.5 h-4 ml-1 bg-orange-600 animate-pulse align-middle" />
                                 </div>
                             </div>
                         </motion.div>
@@ -220,12 +220,12 @@ export default function ChatPanel({ isOpen, onClose, onTaskMutation }: ChatPanel
                         <motion.div
                             initial={{ opacity: 0 }}
                             animate={{ opacity: 1 }}
-                            className="flex items-center gap-2 text-slate-500 text-xs px-11"
+                            className="flex items-center gap-2 text-slate-400 text-xs px-11"
                         >
                             <span className="flex gap-1">
-                                <span className="w-1 h-1 bg-slate-500 rounded-full animate-bounce [animation-delay:-0.3s]" />
-                                <span className="w-1 h-1 bg-slate-500 rounded-full animate-bounce [animation-delay:-0.15s]" />
-                                <span className="w-1 h-1 bg-slate-500 rounded-full animate-bounce" />
+                                <span className="w-1 h-1 bg-slate-400 rounded-full animate-bounce [animation-delay:-0.3s]" />
+                                <span className="w-1 h-1 bg-slate-400 rounded-full animate-bounce [animation-delay:-0.15s]" />
+                                <span className="w-1 h-1 bg-slate-400 rounded-full animate-bounce" />
                             </span>
                             Thinking...
                         </motion.div>
@@ -235,7 +235,7 @@ export default function ChatPanel({ isOpen, onClose, onTaskMutation }: ChatPanel
             </div>
 
             {/* Input Area */}
-            <div className="p-6 bg-white/[0.02] border-t border-white/5">
+            <div className="p-6 bg-slate-50 border-t border-slate-100">
                 <div className="relative group">
                     <textarea
                         value={inputValue}
@@ -246,8 +246,8 @@ export default function ChatPanel({ isOpen, onClose, onTaskMutation }: ChatPanel
                                 handleSend();
                             }
                         }}
-                        placeholder="Type a message or use commands..."
-                        className="w-full bg-slate-900/50 text-white text-sm rounded-2xl px-4 py-4 pr-14 border border-white/10 focus:border-blue-500/50 focus:ring-4 focus:ring-blue-500/10 transition-all duration-200 outline-none resize-none min-h-[60px] max-h-[150px] placeholder:text-slate-600 shadow-inner"
+                        placeholder="Type a message..."
+                        className="w-full bg-white text-slate-900 text-sm rounded-2xl px-4 py-4 pr-14 border border-slate-200 focus:border-orange-500/50 focus:ring-4 focus:ring-orange-500/10 transition-all duration-200 outline-none resize-none min-h-[60px] max-h-[150px] placeholder:text-slate-400 shadow-sm"
                         rows={1}
                     />
                     <div className="absolute top-4 right-4 flex items-center gap-2">
@@ -255,15 +255,15 @@ export default function ChatPanel({ isOpen, onClose, onTaskMutation }: ChatPanel
                             onClick={handleSend}
                             disabled={!inputValue.trim() || isTyping}
                             className={`p-2 rounded-xl transition-all duration-200 ${inputValue.trim() && !isTyping
-                                ? 'bg-blue-600 text-white hover:bg-blue-500 shadow-lg shadow-blue-600/20 active:scale-95'
-                                : 'bg-white/5 text-slate-600 cursor-not-allowed'
+                                ? 'bg-orange-600 text-white hover:bg-orange-500 shadow-lg shadow-orange-600/20 active:scale-95'
+                                : 'bg-slate-100 text-slate-400 cursor-not-allowed'
                                 }`}
                         >
                             <Send size={18} />
                         </button>
                     </div>
                 </div>
-                <div className="mt-3 flex items-center gap-4 text-[10px] text-slate-600 px-1 font-medium italic">
+                <div className="mt-3 flex items-center gap-4 text-[10px] text-slate-500 px-1 font-medium italic">
                     <div className="flex items-center gap-1.5">
                         <Command className="w-3 h-3" />
                         <span>Enter to send</span>

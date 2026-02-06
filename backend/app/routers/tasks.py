@@ -44,12 +44,12 @@ async def create_task(
 
 @router.get("/{task_id}", response_model=TaskResponse)
 async def get_task(
-    task_id: uuid.UUID,
+    task_id: str,
     current_user: User = Depends(get_current_user),
     session: Session = Depends(get_session)
 ):
     """Get a specific task by ID."""
-    task = session.get(Task, task_id)
+    task = TaskService.get_task(session, current_user.id, task_id)
     
     if not task:
         raise HTTPException(
@@ -57,27 +57,12 @@ async def get_task(
             detail="Task not found"
         )
     
-    # Verify task belongs to current user
-    if task.user_id != current_user.id:
-        raise HTTPException(
-            status_code=status.HTTP_403_FORBIDDEN,
-            detail="Not authorized to access this task"
-        )
-    
-    return TaskResponse(
-        id=task.id,
-        user_id=task.user_id,
-        title=task.title,
-        description=task.description,
-        completed=task.completed,
-        created_at=task.created_at,
-        updated_at=task.updated_at
-    )
+    return task
 
 
 @router.put("/{task_id}", response_model=TaskResponse)
 async def update_task(
-    task_id: uuid.UUID,
+    task_id: str,
     task_data: TaskUpdate,
     current_user: User = Depends(get_current_user),
     session: Session = Depends(get_session)
@@ -96,7 +81,7 @@ async def update_task(
 
 @router.patch("/{task_id}/complete", response_model=TaskResponse)
 async def toggle_task_completion(
-    task_id: uuid.UUID,
+    task_id: str,
     current_user: User = Depends(get_current_user),
     session: Session = Depends(get_session)
 ):
@@ -114,7 +99,7 @@ async def toggle_task_completion(
 
 @router.delete("/{task_id}", status_code=status.HTTP_204_NO_CONTENT)
 async def delete_task(
-    task_id: uuid.UUID,
+    task_id: str,
     current_user: User = Depends(get_current_user),
     session: Session = Depends(get_session)
 ):

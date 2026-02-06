@@ -72,7 +72,7 @@ RESPONSE BEHAVIOR:
 IMPORTANT: Authentication and user identity are managed automatically. You are already authorized to perform actions for the user. Do NOT ask for a User ID or Account ID.
 """
 
-async def get_agent_response_stream(user_id: uuid.UUID, user_message: str) -> AsyncGenerator[str, None]:
+async def get_agent_response_stream(user_id: str, user_message: str) -> AsyncGenerator[str, None]:
     """
     Orchestrate the AI agent response cycle with streaming and persistence.
     """

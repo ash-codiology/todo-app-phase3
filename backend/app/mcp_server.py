@@ -20,7 +20,7 @@ async def list_tasks(
     with Session(engine) as session:
         tasks = TaskService.get_tasks(
             session=session,
-            user_id=uuid.UUID(user_id),
+            user_id=user_id,
             filter_status=filter_status,
             sort_by=sort_by,
             search=search
@@ -31,7 +31,7 @@ async def list_tasks(
 async def create_task(user_id: str, title: str, description: Optional[str] = None):
     with Session(engine) as session:
         task_data = TaskCreate(title=title, description=description)
-        task = TaskService.create_task(session, uuid.UUID(user_id), task_data)
+        task = TaskService.create_task(session, user_id, task_data)
         return {"task": task.model_dump()}
 
 @mcp_server.tool(name="update_task", description="REQUIRED: Update an existing task by task_id. You can update title, description, or completed status. Call list_tasks with search parameter FIRST to find the task_id if user refers to task by name. Returns the updated task object.")
@@ -44,7 +44,7 @@ async def update_task(
 ):
     with Session(engine) as session:
         task_data = TaskUpdate(title=title, description=description, completed=completed)
-        task = TaskService.update_task(session, uuid.UUID(user_id), uuid.UUID(task_id), task_data)
+        task = TaskService.update_task(session, user_id, task_id, task_data)
         if not task:
             raise McpError(code=-32602, message="Task not found or unauthorized")
         return {"task": task.model_dump()}
@@ -52,7 +52,7 @@ async def update_task(
 @mcp_server.tool(name="delete_task", description="REQUIRED: Delete a task by task_id. Call list_tasks with search parameter FIRST to find the task_id if user refers to task by name. Returns success confirmation.")
 async def delete_task(user_id: str, task_id: str):
     with Session(engine) as session:
-        success = TaskService.delete_task(session, uuid.UUID(user_id), uuid.UUID(task_id))
+        success = TaskService.delete_task(session, user_id, task_id)
         if not success:
             raise McpError(code=-32602, message="Task not found or unauthorized")
         return {"message": "Task deleted successfully"}
@@ -60,7 +60,7 @@ async def delete_task(user_id: str, task_id: str):
 @mcp_server.tool(name="get_task_details", description="Fetch complete details for a specific task by task_id. Use this when you need full information about one specific task.")
 async def get_task_details(user_id: str, task_id: str):
     with Session(engine) as session:
-        task = TaskService.get_task(session, uuid.UUID(user_id), uuid.UUID(task_id))
+        task = TaskService.get_task(session, user_id, task_id)
         if not task:
             raise McpError(code=-32602, message="Task not found or unauthorized")
         return {"task": task.model_dump()}
@@ -68,7 +68,7 @@ async def get_task_details(user_id: str, task_id: str):
 @mcp_server.tool(name="toggle_task", description="REQUIRED: Toggle a task between completed and pending status. Call list_tasks with search parameter FIRST to find the task_id if user refers to task by name. Use this for 'mark as done' or 'mark as pending' requests.")
 async def toggle_task(user_id: str, task_id: str):
     with Session(engine) as session:
-        task = TaskService.toggle_task_completion(session, uuid.UUID(user_id), uuid.UUID(task_id))
+        task = TaskService.toggle_task_completion(session, user_id, task_id)
         if not task:
             raise McpError(code=-32602, message="Task not found or unauthorized")
         return {"task": task.model_dump()}

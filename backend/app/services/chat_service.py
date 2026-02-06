@@ -6,7 +6,7 @@ from app.models import ChatMessage, ChatMessageResponse
 
 class ChatService:
     @staticmethod
-    def save_message(session: Session, user_id: uuid.UUID, role: str, content: str) -> ChatMessage:
+    def save_message(session: Session, user_id: str, role: str, content: str) -> ChatMessage:
         """Save a new chat message to the history."""
         message = ChatMessage(
             user_id=user_id,
@@ -20,7 +20,7 @@ class ChatService:
         return message
 
     @staticmethod
-    def get_history(session: Session, user_id: uuid.UUID, limit: int = 15) -> List[ChatMessage]:
+    def get_history(session: Session, user_id: str, limit: int = 15) -> List[ChatMessage]:
         """Retrieve the recent chat history for a user to provide context to the AI."""
         statement = (
             select(ChatMessage)

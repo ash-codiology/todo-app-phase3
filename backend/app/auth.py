@@ -83,7 +83,7 @@ async def get_current_user(
         )
     
     # Get user from database
-    user = session.get(User, uuid.UUID(user_id))
+    user = session.get(User, user_id)
     if user is None:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,

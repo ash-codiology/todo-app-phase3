@@ -8,7 +8,7 @@ class TaskService:
     @staticmethod
     def get_tasks(
         session: Session,
-        user_id: uuid.UUID,
+        user_id: str,
         filter_status: Optional[str] = None,
         sort_by: str = "created_at",
         search: Optional[str] = None
@@ -38,7 +38,7 @@ class TaskService:
         return session.exec(statement).all()
 
     @staticmethod
-    def create_task(session: Session, user_id: uuid.UUID, task_data: TaskCreate) -> Task:
+    def create_task(session: Session, user_id: str, task_data: TaskCreate) -> Task:
         """Create a new task."""
         new_task = Task(
             user_id=user_id,
@@ -51,7 +51,7 @@ class TaskService:
         return new_task
 
     @staticmethod
-    def update_task(session: Session, user_id: uuid.UUID, task_id: uuid.UUID, task_data: TaskUpdate) -> Optional[Task]:
+    def update_task(session: Session, user_id: str, task_id: str, task_data: TaskUpdate) -> Optional[Task]:
         """Update an existing task if it belongs to the user."""
         task = session.get(Task, task_id)
         if not task or task.user_id != user_id:
@@ -71,7 +71,7 @@ class TaskService:
         return task
 
     @staticmethod
-    def delete_task(session: Session, user_id: uuid.UUID, task_id: uuid.UUID) -> bool:
+    def delete_task(session: Session, user_id: str, task_id: str) -> bool:
         """Delete a task if it belongs to the user."""
         task = session.get(Task, task_id)
         if not task or task.user_id != user_id:
@@ -82,7 +82,7 @@ class TaskService:
         return True
 
     @staticmethod
-    def toggle_task_completion(session: Session, user_id: uuid.UUID, task_id: uuid.UUID) -> Optional[Task]:
+    def toggle_task_completion(session: Session, user_id: str, task_id: str) -> Optional[Task]:
         """Toggle the completion status of a task."""
         task = session.get(Task, task_id)
         if not task or task.user_id != user_id:
@@ -96,7 +96,7 @@ class TaskService:
         return task
 
     @staticmethod
-    def get_task(session: Session, user_id: uuid.UUID, task_id: uuid.UUID) -> Optional[Task]:
+    def get_task(session: Session, user_id: str, task_id: str) -> Optional[Task]:
         """Fetch a specific task."""
         task = session.get(Task, task_id)
         if not task or task.user_id != user_id:

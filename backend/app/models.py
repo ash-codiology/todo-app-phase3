@@ -8,7 +8,7 @@ class User(SQLModel, table=True):
     """User model for authentication and task ownership."""
     __tablename__ = "users"
     
-    id: uuid.UUID = Field(default_factory=uuid.uuid4, primary_key=True)
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()), primary_key=True)
     email: str = Field(unique=True, index=True, max_length=255)
     name: str = Field(max_length=255)
     hashed_password: str = Field(max_length=255)
@@ -23,8 +23,8 @@ class Task(SQLModel, table=True):
     """Task model for todo items."""
     __tablename__ = "tasks"
     
-    id: uuid.UUID = Field(default_factory=uuid.uuid4, primary_key=True)
-    user_id: uuid.UUID = Field(foreign_key="users.id", index=True)
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()), primary_key=True)
+    user_id: str = Field(foreign_key="users.id", index=True)
     title: str = Field(max_length=255, min_length=1)
     description: Optional[str] = Field(default=None)
     completed: bool = Field(default=False, index=True)
@@ -51,7 +51,7 @@ class UserLogin(SQLModel):
 
 class UserResponse(SQLModel):
     """Schema for user response (no password)."""
-    id: uuid.UUID
+    id: str
     email: str
     name: str
     created_at: datetime
@@ -79,8 +79,8 @@ class TaskUpdate(SQLModel):
 
 class TaskResponse(SQLModel):
     """Schema for task response."""
-    id: uuid.UUID
-    user_id: uuid.UUID
+    id: str
+    user_id: str
     title: str
     description: Optional[str]
     completed: bool
@@ -92,8 +92,8 @@ class ChatMessage(SQLModel, table=True):
     """Model for storing AI agent conversation history."""
     __tablename__ = "chat_messages"
     
-    id: uuid.UUID = Field(default_factory=uuid.uuid4, primary_key=True)
-    user_id: uuid.UUID = Field(foreign_key="users.id", index=True)
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()), primary_key=True)
+    user_id: str = Field(foreign_key="users.id", index=True)
     role: str = Field(max_length=20)  # "user" or "assistant"
     content: str = Field()
     timestamp: datetime = Field(default_factory=datetime.utcnow)
@@ -104,7 +104,7 @@ class ChatMessage(SQLModel, table=True):
 
 class ChatMessageResponse(SQLModel):
     """Schema for chat message response."""
-    id: uuid.UUID
+    id: str
     role: str
     content: str
     timestamp: datetime
